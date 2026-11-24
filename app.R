@@ -1076,14 +1076,15 @@ server <- function(input, output, session) {
       filter(!grepl("D", vial_number)) %>% 
       arrange(release_datetime, as.integer(vial_number)) %>% 
         # select columns to keep
-      select(water_year, month, block, release_datetime, tag_id_hex, weight_gr, fork_length_mm)
+      select(water_year, month, block, tag_activation_date, release_datetime, tag_id_hex, weight_gr, fork_length_mm)
 
    for_calfishtrack_report = tag_and_rel %>% 
 
       filter(water_year == input$water_year,
              block == input$block) %>% 
       
-      rename(Release_Datetime_PST = release_datetime,
+      rename(Date_Tags_Started = tag_activation_date,
+             Release_Datetime_PST = release_datetime,
              TagID_Hex = tag_id_hex,
              Weight_gr = weight_gr, 
              Length_mm = fork_length_mm) %>% 
@@ -1098,7 +1099,7 @@ server <- function(input, output, session) {
              Release_Longitude = "-121.517384") %>% 
       
       select(Row, StudyID, Release_Datetime_PST, TagID_Hex, Weight_gr, Length_mm, Release_riverkm,
-             Release_location, PRI_nominal, tag_battery_life_days, Release_Latitude, Release_Longitude)
+             Release_location, PRI_nominal, Date_Tags_Started, tag_battery_life_days, Release_Latitude, Release_Longitude)
     
   })
   
