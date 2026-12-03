@@ -14,7 +14,7 @@ library(paletteer)
 
 # load data ------------------------------------------------------------------------------
 
-tag = readRDS("data/tagging_data_updated_11.13.2026.rds")
+tag = readRDS("data/tagging_data_updated_wy2027_block1a.rds")
 rel = readRDS("data/release_data_updated_11.13.2026.rds")
 
 # tagging page
@@ -134,7 +134,7 @@ ui <- page_navbar(
                             wellPanel(h4("Select a water year to explore the tagging data."),
                                       selectInput("wy", " ",
                                                   choices = sort(unique(tag$water_year)),
-                                                  selected = "2026"))), 
+                                                  selected = "2027"))), 
 
                      # tag picture and caption
                      column(6, 
