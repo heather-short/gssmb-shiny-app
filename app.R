@@ -369,7 +369,7 @@ nav_panel(title = "Download Data",
 
                                # selection box for water year and block
                                selectInput("water_year", "Water Year:",
-                                           choices  = sort(unique(tag$water_year)),
+                                           choices  = "2027",
                                            selected = "2027"),
                                selectInput("block", "Tagging & Release Block:",
                                            choices  = sort(unique(tag$block)),
