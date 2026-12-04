@@ -265,18 +265,16 @@ ui <- page_navbar(
                      # water quality table       
                      column(6,   
                             br(),
-                            DTOutput("release_wq_table")),
+                            DTOutput("release_wq_table"),
+                            br(), 
+                            h5("Figure 2: Water quality at Freeport, CA. Shaded rectangles represent 72-hour release periods for each block 
+                            of the study. The highlighted rectangles represent the selected Block. Data source: CDEC and USGS."), 
+                            br(), br()),
                 
                      # water quality table       
                      column(6,   
                             br(),
-                            plotOutput("water_quality_plot"))),
-
-            # row for figure caption
-            fluidRow(br(), 
-                     h5("Figure 2: Water quality at Freeport, CA. Shaded rectangles represent 72-hour release periods for each block 
-                     of the study. The highlighted rectangles represent the selected Block. Data source: CDEC and USGS."), 
-                     br(), br())
+                            plotOutput("water_quality_plot")))
             
   ), # end nav panel - releases
 
