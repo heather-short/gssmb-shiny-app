@@ -14,24 +14,22 @@ library(paletteer)
 
 # load data ------------------------------------------------------------------------------
 
-tag = readRDS("data/tagging_data_updated_wy2027_block1a.rds")
-rel = readRDS("data/release_data_updated_11.13.2026.rds")
-
 # tagging page
-# tagging = readRDS("data/historical_released_fish_tagging_data.rds") # for all tagging plots/tables
+tag = readRDS("data/tagging_data_updated_wy2027_block1a.rds")
 
 # release page
+rel = readRDS("data/release_data_updated_12.3.2026.rds")
 release_dates = readRDS("data/release_date_rectangles.rds") # for water quality plot on release page
-water_quality = readRDS("data/historical_water_quality.rds") # for water quality plot on release page
-release_wq = readRDS("data/historical_release_water_quality_summary.rds") # for wq/release data table
+water_quality = readRDS("data/water_quality_data_updated_12.4.2026.rds") # for water quality plot on release page
+release_wq = readRDS("data/release_water_quality_summary_updated_12.4.2026.rds") # for wq/release data table
 
 # tag life page
 tag_life_2026 = readRDS("data/tag_life_survival_2026.rds") # for tag life plot
 
 # report page
-# tagging_data = readRDS("data/historical_tagging_data.rds") # for tagging report
-release_data = readRDS("data/historical_release_data.rds") # for release report
-# for_calfishtrack = readRDS("data/calfishtrack_report.rds") # for calfishtrack report
+# "tag" for tagging report
+# "rel" for release report
+# "tag" and "rel" for calfishtrack report
 
 # begin user interface ------------------------------------------------------------------------------
 
@@ -86,7 +84,7 @@ ui <- page_navbar(
                         seasonal routing and survival studies have been implemented to evaluate the efficiency of the Barrier on out-migrating 
                         juvenile Chinook salmon."),
                      br(),   
-                     h5("Navigate through this Shiny App to explore the GSSMB Effectiveness Study data from water years 2024, 2025, and 2026."),
+                     h5("Navigate through this Shiny App to explore the GSSMB Effectiveness Study data from water years 2024, 2025, 2026, and 2027."),
                      br(), br(),
 
                      # salmon image and caption
@@ -246,7 +244,7 @@ ui <- page_navbar(
                             wellPanel(h4("Select a water year and release block to explore the release data."),
                                       selectInput("water_year", "Water Year:",
                                                   choices  = sort(unique(release_wq$water_year)),
-                                                  selected = "2026"),
+                                                  selected = "2027"),
                                       selectInput("block_id", "Release Block:", choices = NULL))),
 
                      # release picture and caption
@@ -348,7 +346,7 @@ nav_panel(title = "Download Data",
                                # selection box for water year
                                selectInput("water_year", "Water Year:",
                                            choices  = sort(unique(tag$water_year)),
-                                           selected = "2026"),
+                                           selected = "2027"),
 
                                # buttons
                                actionButton("tagging_gen_report", "Generate Report", class = "btn-primary"),
@@ -360,8 +358,8 @@ nav_panel(title = "Download Data",
 
                                # selection box for water year
                                selectInput("water_year", "Water Year:",
-                                           choices  = sort(unique(release_data$water_year)),
-                                           selected = "2026"),
+                                           choices  = sort(unique(rel$water_year)),
+                                           selected = "2027"),
 
                                # buttons
                                actionButton("release_gen_report", "Generate Report", class = "btn-primary"),
@@ -374,7 +372,7 @@ nav_panel(title = "Download Data",
                                # selection box for water year and block
                                selectInput("water_year", "Water Year:",
                                            choices  = sort(unique(tag$water_year)),
-                                           selected = "2026"),
+                                           selected = "2027"),
                                selectInput("block", "Tagging & Release Block:",
                                            choices  = sort(unique(tag$block)),
                                            selected = "Block 1A"),
@@ -1053,7 +1051,7 @@ server <- function(input, output, session) {
     # require water year and block selection
     req(input$water_year)
     
-    release_data %>%
+    rel %>%
       filter(water_year == input$water_year) %>% 
       
       mutate(release_datetime = parse_date_time(release_datetime, 
@@ -1090,7 +1088,7 @@ server <- function(input, output, session) {
              Length_mm = fork_length_mm) %>% 
       
       mutate(Row = row_number(),
-             StudyID = paste0("Georg_SL_Barrier_2026_", month),
+             StudyID = paste0("Georg_SL_Barrier_2027_", month),
              Release_riverkm = "162.64",
              Release_location = "Sacramento Marina",
              PRI_nominal = "5", 
